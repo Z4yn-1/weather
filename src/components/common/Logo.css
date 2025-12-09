@@ -1,0 +1,314 @@
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container:hover {
+  transform: translateY(-2px) scale(1.05);
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.logo-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-sun {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  animation: sunRotate 20s linear infinite;
+}
+
+.sun-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle, #ffd700 0%, #ff8c00 100%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 
+    0 0 8px rgba(255, 215, 0, 0.6),
+    0 0 16px rgba(255, 140, 0, 0.4);
+}
+
+.sun-ray {
+  position: absolute;
+  background: linear-gradient(45deg, #ffd700, #ff8c00);
+  border-radius: 2px;
+  animation: sunPulse 2s ease-in-out infinite;
+}
+
+.sun-ray-1 {
+  width: 3px;
+  height: 8px;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: 0s;
+}
+
+.sun-ray-2 {
+  width: 3px;
+  height: 8px;
+  top: 50%;
+  right: -4px;
+  transform: translateY(-50%) rotate(90deg);
+  animation-delay: 0.25s;
+}
+
+.sun-ray-3 {
+  width: 3px;
+  height: 8px;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(180deg);
+  animation-delay: 0.5s;
+}
+
+.sun-ray-4 {
+  width: 3px;
+  height: 8px;
+  top: 50%;
+  left: -4px;
+  transform: translateY(-50%) rotate(270deg);
+  animation-delay: 0.75s;
+}
+
+.sun-ray-5 {
+  width: 2px;
+  height: 6px;
+  top: 2px;
+  right: 2px;
+  transform: rotate(45deg);
+  animation-delay: 1s;
+}
+
+.sun-ray-6 {
+  width: 2px;
+  height: 6px;
+  bottom: 2px;
+  right: 2px;
+  transform: rotate(135deg);
+  animation-delay: 1.25s;
+}
+
+.sun-ray-7 {
+  width: 2px;
+  height: 6px;
+  bottom: 2px;
+  left: 2px;
+  transform: rotate(225deg);
+  animation-delay: 1.5s;
+}
+
+.sun-ray-8 {
+  width: 2px;
+  height: 6px;
+  top: 2px;
+  left: 2px;
+  transform: rotate(315deg);
+  animation-delay: 1.75s;
+}
+
+.logo-cloud {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 16px;
+  opacity: 0.8;
+  animation: cloudFloat 3s ease-in-out infinite;
+}
+
+.cloud-part {
+  position: absolute;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.7));
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.cloud-1 {
+  width: 12px;
+  height: 12px;
+  top: 2px;
+  left: 4px;
+}
+
+.cloud-2 {
+  width: 16px;
+  height: 16px;
+  top: 0;
+  left: 8px;
+}
+
+.cloud-3 {
+  width: 12px;
+  height: 12px;
+  top: 2px;
+  right: 4px;
+}
+
+.cloud-4 {
+  width: 8px;
+  height: 8px;
+  top: 6px;
+  left: 2px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: -0.5px;
+}
+
+.logo-subtitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: -2px;
+}
+
+/* Animations */
+@keyframes sunRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sunPulse {
+  0%, 100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes cloudFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-2px);
+  }
+}
+
+/* Hover effects */
+.logo-container:hover .sun-center {
+  box-shadow: 
+    0 0 12px rgba(255, 215, 0, 0.8),
+    0 0 24px rgba(255, 140, 0, 0.6);
+}
+
+.logo-container:hover .sun-ray {
+  animation-duration: 1s;
+}
+
+.logo-container:hover .cloud-part {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(240, 240, 240, 0.9));
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .logo-container {
+    top: 15px;
+    left: 15px;
+    padding: 6px 10px;
+    gap: 8px;
+  }
+  
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .logo-sun {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .sun-center {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .logo-title {
+    font-size: 1.2rem;
+  }
+  
+  .logo-subtitle {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-container {
+    top: 10px;
+    left: 10px;
+    padding: 4px 8px;
+    gap: 6px;
+  }
+  
+  .logo-icon {
+    width: 28px;
+    height: 28px;
+  }
+  
+  .logo-sun {
+    width: 18px;
+    height: 18px;
+  }
+  
+  .sun-center {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .logo-title {
+    font-size: 1rem;
+  }
+  
+  .logo-subtitle {
+    font-size: 0.6rem;
+  }
+}
